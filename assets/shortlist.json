@@ -1,0 +1,389 @@
+[
+ {
+  "file": "knightschamps-1.jpg",
+  "focus": [
+   0.25,
+   0.55
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-4.jpg",
+  "focus": [
+   0.55,
+   0.5
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-5.jpg",
+  "focus": [
+   0.62,
+   0.5
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-6.jpg",
+  "focus": [
+   0.4,
+   0.45
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-7.jpg",
+  "focus": [
+   0.4,
+   0.5
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-10.jpg",
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "zoom": 1.0,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-11.jpg",
+  "focus": [
+   0.55,
+   0.5
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-12.jpg",
+  "focus": [
+   0.55,
+   0.45
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-18.jpg",
+  "focus": [
+   0.62,
+   0.5
+  ],
+  "zoom": 1.6,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-20.jpg",
+  "focus": [
+   0.7,
+   0.5
+  ],
+  "zoom": 1.4,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-21.jpg",
+  "focus": [
+   0.62,
+   0.5
+  ],
+  "zoom": 1.6,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-25.jpg",
+  "focus": [
+   0.55,
+   0.5
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-27.jpg",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "zoom": 1.4,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-31.jpg",
+  "focus": [
+   0.55,
+   0.5
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-34.jpg",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-35.jpg",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-37.jpg",
+  "focus": [
+   0.6,
+   0.45
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-39.jpg",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-53.jpg",
+  "focus": [
+   0.45,
+   0.5
+  ],
+  "zoom": 1.4,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-63.jpg",
+  "focus": [
+   0.45,
+   0.5
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-65.jpg",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-72.jpg",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-73.jpg",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-74.jpg",
+  "focus": [
+   0.45,
+   0.5
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-76.jpg",
+  "focus": [
+   0.3,
+   0.5
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-82.jpg",
+  "focus": [
+   0.55,
+   0.5
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-87.jpg",
+  "focus": [
+   0.55,
+   0.45
+  ],
+  "zoom": 1.8,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-88.jpg",
+  "focus": [
+   0.4,
+   0.5
+  ],
+  "zoom": 1.6,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-90.jpg",
+  "focus": [
+   0.6,
+   0.55
+  ],
+  "zoom": 1.6,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-91.jpg",
+  "focus": [
+   0.65,
+   0.55
+  ],
+  "zoom": 1.6,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-94.jpg",
+  "focus": [
+   0.45,
+   0.5
+  ],
+  "zoom": 1.3,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-95.jpg",
+  "focus": [
+   0.6,
+   0.5
+  ],
+  "zoom": 1.6,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-96.jpg",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "zoom": 1.2,
+  "role": "action"
+ },
+ {
+  "file": "knightschamps-101.jpg",
+  "focus": [
+   0.5,
+   0.35
+  ],
+  "zoom": 1.2,
+  "role": "trophy"
+ },
+ {
+  "file": "knightschamps-102.jpg",
+  "focus": [
+   0.5,
+   0.3
+  ],
+  "zoom": 1.2,
+  "role": "trophy"
+ },
+ {
+  "file": "knightschamps-103.jpg",
+  "focus": [
+   0.55,
+   0.3
+  ],
+  "zoom": 1.5,
+  "role": "trophy"
+ },
+ {
+  "file": "knightschamps-104.jpg",
+  "focus": [
+   0.5,
+   0.3
+  ],
+  "zoom": 1.3,
+  "role": "trophy"
+ },
+ {
+  "file": "knightschamps-108.jpg",
+  "focus": [
+   0.4,
+   0.3
+  ],
+  "zoom": 1.2,
+  "role": "trophy"
+ },
+ {
+  "file": "knightschamps-110.jpg",
+  "focus": [
+   0.55,
+   0.35
+  ],
+  "zoom": 1.0,
+  "role": "trophy"
+ },
+ {
+  "file": "knightschamps-115.jpg",
+  "focus": [
+   0.5,
+   0.35
+  ],
+  "zoom": 1.3,
+  "role": "trophy"
+ },
+ {
+  "file": "knightschamps-121.jpg",
+  "focus": [
+   0.5,
+   0.35
+  ],
+  "zoom": 1.3,
+  "role": "trophy"
+ },
+ {
+  "file": "knightschamps-123.jpg",
+  "focus": [
+   0.55,
+   0.3
+  ],
+  "zoom": 1.1,
+  "role": "trophy"
+ },
+ {
+  "file": "knightschamps-130.jpg",
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "zoom": 1.0,
+  "role": "trophy"
+ }
+]

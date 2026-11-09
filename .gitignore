@@ -1,0 +1,8 @@
+.venv/
+assets/photos/
+assets/fonts/
+out/
+.superpowers/
+__pycache__/
+.pytest_cache/
+.DS_Store

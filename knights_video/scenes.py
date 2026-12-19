@@ -5,13 +5,14 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from . import fx
-from .photos import ROOT, cover_crop, grade_bw, load_photo, load_shortlist
+from .photos import ROOT, cover_crop, grade_photo, load_frames, load_shortlist
 from .style import PALETTE, draw_text_fit
 from .timeline import BAR_S, BEAT_S, DURATION_S, FPS, H, W, section_at
 
 LOGO_MAX_SCALE = 1.5      # never show the 600x704 logo bigger than this
 LOGO_REST_SCALE = 1.15
-MAX_PHOTO_ZOOM = 1.5      # sources are 600px wide, keep upscaling modest
+MAX_PHOTO_ZOOM = 2.0      # sources are 3200px wide (scripts/import_hd.py)
+WORK_W = 2560             # graded frames are kept at this width: room to crop, bounded memory
 SLANT = 140               # horizontal run of every slanted edge
 BUILD_START, PEAK_START, TROPHY_START, FINISH_START = 2 * BAR_S, 8 * BAR_S, 12 * BAR_S, 13 * BAR_S
 # One word per two beats in the build (12) and one per beat in the trophy bar (4): none repeat,
@@ -30,11 +31,27 @@ def _ease(x: float) -> float:
 
 # ---- cached assets -------------------------------------------------------------------------
 
+def _prep(img: Image.Image) -> Image.Image:
+    if img.width > WORK_W:
+        img = img.resize((WORK_W, round(img.height * WORK_W / img.width)), Image.LANCZOS)
+    return grade_photo(img)
+
+
 @lru_cache(maxsize=1)
-def _photos():
-    entries = load_shortlist()
-    graded = [(e, grade_bw(load_photo(e))) for e in entries]
-    return ([g for g in graded if g[0]["role"] == "action"], [g for g in graded if g[0]["role"] == "trophy"])
+def _photos() -> dict[str, list]:
+    """role -> [(entry, [graded frames])]. Stills are one-frame bursts."""
+    out: dict[str, list] = {}
+    for e in load_shortlist():
+        out.setdefault(e["role"], []).append((e, [_prep(f) for f in load_frames(e)]))
+    return out
+
+
+def _pingpong(i: int, n: int) -> int:
+    """Frame index that runs a burst forward then back (0..n-1..1..), so short bursts loop smoothly."""
+    if n <= 1:
+        return 0
+    i %= 2 * n - 2
+    return i if i < n else 2 * n - 2 - i
 
 
 @lru_cache(maxsize=1)
@@ -62,9 +79,9 @@ def _backdrop() -> Image.Image:
     return img
 
 
-def _shot(pair, size, zoom_mul=1.0) -> Image.Image:
-    entry, img = pair
-    return cover_crop(img, size, tuple(entry["focus"]), min(entry.get("zoom", 1.0), MAX_PHOTO_ZOOM) * zoom_mul)
+def _shot(pair, size, zoom_mul=1.0, k: int = 0) -> Image.Image:
+    entry, frames = pair
+    return cover_crop(frames[k % len(frames)], size, tuple(entry["focus"]), min(entry.get("zoom", 1.0), MAX_PHOTO_ZOOM) * zoom_mul)
 
 
 # ---- shared broadcast graphics -----------------------------------------------------------------
@@ -76,10 +93,9 @@ def _lower_third(img: Image.Image) -> None:
     draw_text_fit(d, "DELAWARE KNIGHTS HOCKEY", (48, H - 58, 620, H - 8), 40, ICE, tracking=6)
 
 
-def _word_panel(img: Image.Image, word: str, since: float) -> None:
+def _word_panel(img: Image.Image, word: str, since: float, y0: int = 380, y1: int = 700, pw: int = 980) -> None:
     """Slanted green slam panel with gold slash, sliding in `since` seconds after its beat."""
     p = _ease(since / (BEAT_S * 0.3))
-    pw, y0, y1 = 980, 380, 700
     dx = -(1 - p) * (pw + SLANT + 40)
     d = ImageDraw.Draw(img)
     d.polygon([(dx, y0), (dx + pw + SLANT + 36, y0), (dx + pw + 36, y1), (dx, y1)], fill=GOLD)
@@ -87,7 +103,7 @@ def _word_panel(img: Image.Image, word: str, since: float) -> None:
     draw_text_fit(d, word, (int(dx) + 60, y0 + 20, int(dx) + pw - 20, y1 - 20), 280, ICE, tracking=10)
 
 
-def _slant_strip(img: Image.Image, pair, x0: int, x1: int, zoom_mul: float = 1.0) -> None:
+def _slant_strip(img: Image.Image, pair, x0: int, x1: int, zoom_mul: float = 1.0, k: int = 0) -> None:
     """Paste a slanted photo strip; the photo is cropped to the strip's own width, not a full-frame slice."""
     bx0, bx1 = max(0, x0 - 8), min(W, x1 + SLANT + 8)
     box = (bx0, 0, bx1, H)
@@ -96,7 +112,7 @@ def _slant_strip(img: Image.Image, pair, x0: int, x1: int, zoom_mul: float = 1.0
     edge = Image.new("L", (W, H), 0)
     ImageDraw.Draw(edge).polygon([(x0 + SLANT - 8, 0), (x1 + SLANT + 8, 0), (x1 + 8, H), (x0 - 8, H)], fill=255)
     img.paste(Image.new("RGB", (bx1 - bx0, H), GOLD), (bx0, 0), edge.crop(box))
-    img.paste(_shot(pair, (bx1 - bx0, H), zoom_mul), (bx0, 0), mask.crop(box))
+    img.paste(_shot(pair, (bx1 - bx0, H), zoom_mul, k), (bx0, 0), mask.crop(box))
 
 
 # ---- scenes ----------------------------------------------------------------------------------------
@@ -117,37 +133,54 @@ def _open(t: float) -> Image.Image:
 
 
 def _build(t: float) -> Image.Image:
-    actions, _ = _photos()
+    """Bars alternate: a still per beat with a punch-in, then a burst played as stop-motion across the bar."""
+    p = _photos()
     beat = int(t / BEAT_S)
     since = t - beat * BEAT_S
     phase = since / BEAT_S
-    pair = actions[((beat - round(BUILD_START / BEAT_S)) * 5) % len(actions)]
-    img = _shot(pair, (W, H), 1.0 + 0.16 * (1 - phase) ** 2).copy()
-    img = fx.shake(img, round(12 * (1 - phase) ** 3), beat)
+    bar = int((t - BUILD_START) / BAR_S)
+    if bar % 2 == 0:
+        stills = p["action"]
+        pair = stills[((bar // 2) * 4 + beat % 4) % len(stills)]
+        img = _shot(pair, (W, H), 1.0 + 0.16 * (1 - phase) ** 2).copy()
+        img = fx.shake(img, round(12 * (1 - phase) ** 3), beat)
+    else:
+        pair = p["burst"][(bar // 2) % len(p["burst"])]
+        frac = (t - BUILD_START - bar * BAR_S) / BAR_S
+        n = len(pair[1])
+        k = min(n - 1, int(frac * n))
+        img = _shot(pair, (W, H), 1.0 + 0.06 * frac, k).copy()  # slow push-in under the stop-motion
+        img = fx.shake(img, round(6 * (1 - phase) ** 3), beat)
     pair_start = (beat // 2) * 2
-    if beat % 2 == 0 or since >= 0:
-        word = WORDS[((pair_start - round(BUILD_START / BEAT_S)) // 2) % len(WORDS)]
-        _word_panel(img, word, t - pair_start * BEAT_S)
+    word = WORDS[((pair_start - round(BUILD_START / BEAT_S)) // 2) % len(WORDS)]
+    _word_panel(img, word, t - pair_start * BEAT_S, 600, 880)  # below the players' heads
     _lower_third(img)
     return img
 
 
 def _peak(t: float) -> Image.Image:
-    actions, trophies = _photos()
+    p = _photos()
     if t >= TROPHY_START:
+        # payoff: the captain is handed the trophy and lifts it, one frame per half beat
+        pair = p["trophy"][0]
+        n = len(pair[1])
+        k = min(n - 1, int((t - TROPHY_START) / BAR_S * n))
         beat = int((t - TROPHY_START) / BEAT_S)
         since = (t - TROPHY_START) - beat * BEAT_S
-        img = _shot(trophies[(beat * 3) % len(trophies)], (W, H), 1.0 + 0.14 * (1 - since / BEAT_S) ** 2).copy()
-        img = fx.shake(img, round(10 * (1 - since / BEAT_S) ** 3), 100 + beat)
-        _word_panel(img, TROPHY_WORDS[beat % len(TROPHY_WORDS)], since)
+        img = _shot(pair, (W, H), 1.0 + 0.05 * (1 - since / BEAT_S) ** 2, k).copy()
+        img = fx.shake(img, round(8 * (1 - since / BEAT_S) ** 3), 100 + beat)
+        _word_panel(img, TROPHY_WORDS[beat % len(TROPHY_WORDS)], since, 720, 960, 820)  # low: keep his face clear
         _lower_third(img)
         return img
-    half = int((t - PEAK_START) / (BEAT_S / 2))
+    # three slanted strips, each its own burst in stop-motion; a new set of three halfway through
+    eighth = int((t - PEAK_START) / (BEAT_S / 2))
+    strips = p["strip"]
+    first = 3 * (int((t - PEAK_START) / (2 * BAR_S)) % max(1, len(strips) // 3))
     img = Image.new("RGB", (W, H), INK)
     edges = [-SLANT, 560, 1130, W + SLANT]
     for k in range(3):
-        pair = actions[(half * 3 + k * 7) % len(actions)]
-        _slant_strip(img, pair, edges[k], edges[k + 1], 1.0 + 0.1 * (k % 2))
+        pair = strips[(first + k) % len(strips)]
+        _slant_strip(img, pair, edges[k], edges[k + 1], 1.0 + 0.1 * (k % 2), _pingpong(eighth + 2 * k, len(pair[1])))
     _lower_third(img)
     return img
 
@@ -192,7 +225,7 @@ def render_frame(i: int) -> np.ndarray:
     img = {"open": _open, "build": _build, "peak": _peak, "finish": _finish}[section](t)
     frame = np.asarray(img)
     frame = fx.vignette(frame, 0.55 if section != "finish" else 0.3)
-    frame = fx.grain(frame, i, 0.03)
+    frame = fx.grain(frame, i, 0.015)  # sharp sources: grain is texture now, not a mask
     frame = fx.flash(frame, _flash_amount(t))
     fade = min(1.0, max(0.0, DURATION_S - t))
     if fade < 1.0:

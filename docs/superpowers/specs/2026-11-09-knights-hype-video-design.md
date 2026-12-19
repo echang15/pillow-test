@@ -26,7 +26,7 @@ One MP4 file (H.264 video, AAC audio, 1920x1080, 30 fps, about 30 seconds), writ
 - Palette from the site: deep green `#0a3d27`, near-black `#06170f`, bright green `#1fa65a`, gold `#feb81c`, ice white `#f4faf6`.
 - Type: Barlow Condensed (800), uppercase, wide tracking. Source it from Google Fonts into a local `assets/` folder.
 - Slanted green panels, gold slash accents, scoreboard-style lower thirds, a gold rule above a black bottom bar.
-- Photos in sharp black and white (high contrast, slightly darkened), cropped tight on the action, with grain and a vignette to hide softness.
+- Photos in desaturated color (about half saturation, so some color still shows), high contrast, slightly darkened, cropped tight on the action, with grain and a vignette to hide softness.
 - Hero asset: `knights-hockey/web/public/logo.png` (600x704 RGBA, green helmet with gold outline).
 
 ## Structure (draft, builder may tune timing)

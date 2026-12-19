@@ -71,6 +71,19 @@ def test_grain_is_coarse_so_video_stays_compressible():
 def test_peak_strips_are_cropped_to_their_own_width(monkeypatch):
     sizes = []
     real = scenes._shot
-    monkeypatch.setattr(scenes, "_shot", lambda pair, size, zoom_mul=1.0: (sizes.append(size), real(pair, size, zoom_mul))[1])
+    monkeypatch.setattr(scenes, "_shot", lambda pair, size, *a: (sizes.append(size), real(pair, size, *a))[1])
     scenes.render_frame(round((scenes.PEAK_START + 1.0) * FPS))
     assert sizes and all(w < W for w, _ in sizes)
+
+
+def test_pingpong_runs_a_burst_forward_then_back():
+    assert [scenes._pingpong(i, 4) for i in range(8)] == [0, 1, 2, 3, 2, 1, 0, 1]
+    assert scenes._pingpong(5, 1) == 0
+
+
+def test_build_bursts_play_as_stop_motion():
+    """In a burst bar the picture changes within the bar (new frames), not only on the beat."""
+    t0 = scenes.BUILD_START + scenes.BAR_S  # first burst bar
+    a = scenes.render_frame(round((t0 + 0.05) * FPS)).astype(int)
+    b = scenes.render_frame(round((t0 + scenes.BAR_S * 0.6) * FPS)).astype(int)
+    assert np.abs(a - b).mean() > 1.0

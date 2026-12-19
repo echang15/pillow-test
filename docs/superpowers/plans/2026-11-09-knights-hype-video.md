@@ -16,7 +16,7 @@
 - Timeline: 128 BPM x 16 bars (4 beats each) = 30.0 s exactly. Sections by bar (0-indexed): open 0-1, build 2-7, peak 8-12, finish 13-15.
 - Palette: deep green `#0a3d27`, near-black `#06170f`, bright green `#1fa65a`, gold `#feb81c`, ice white `#f4faf6`.
 - Fonts: Barlow Condensed ExtraBold (800), uppercase, wide tracking, for all slam words and graphics. Barlow only for small supporting text.
-- Photos: black and white, high contrast, slightly darkened, cropped tight, with grain and vignette. 600px sources.
+- Photos: desaturated color (some color shows), high contrast, slightly darkened, cropped tight, with grain and vignette. 600px sources.
 - Logo: `knights-hockey/web/public/logo.png` (600x704 RGBA). Never display larger than about 1.5x its size.
 - No player names, jersey numbers, scores, schedules, or championship year on screen. No licensed music.
 - Final text: "DELAWARE KNIGHTS HOCKEY. LACE UP."

@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from PIL import Image, ImageDraw
 
-from knights_video.photos import cover_crop, grade_bw, load_shortlist
+from knights_video.photos import cover_crop, grade_photo, load_shortlist
 
 
 def _circle_img(size):
@@ -36,12 +36,18 @@ def test_cover_crop_zoom_is_tighter():
     assert np.ptp(b[..., 0]) < np.ptp(a[..., 0])
 
 
-def test_grade_bw_is_grayscale_rgb():
-    img = Image.fromarray(np.random.default_rng(0).integers(0, 255, (50, 50, 3), dtype=np.uint8))
-    out = grade_bw(img)
-    arr = np.array(out)
+def test_grade_photo_is_desaturated_but_keeps_color():
+    rng = np.random.default_rng(0)
+    src = Image.fromarray(rng.integers(0, 255, (50, 50, 3), dtype=np.uint8))
+    out = grade_photo(src)
+
+    def chroma(im):
+        arr = np.asarray(im).astype(int)
+        return (arr.max(axis=2) - arr.min(axis=2)).mean()
+
     assert out.mode == "RGB"
-    assert (arr[..., 0] == arr[..., 1]).all() and (arr[..., 1] == arr[..., 2]).all()
+    assert chroma(out) > 10  # some color still shows
+    assert chroma(out) < 0.7 * chroma(src)  # but clearly muted
 
 
 def test_shortlist_missing_photo_raises(tmp_path):
@@ -51,8 +57,37 @@ def test_shortlist_missing_photo_raises(tmp_path):
         load_shortlist(str(p))
 
 
-def test_shortlist_has_no_opponent_closeups_and_centers_its_players():
-    entries = {e["file"]: e for e in load_shortlist()}
-    for n in (14, 16, 32, 33):  # frames centered on the opposing goalie / opponent jersey backs
-        assert f"knightschamps-{n}.jpg" not in entries
-    assert entries["knightschamps-6.jpg"]["focus"][0] <= 0.45  # player stands left of center
+def test_hd_shortlist_has_stills_bursts_strips_and_a_trophy_burst():
+    by_role = {}
+    for e in load_shortlist():
+        by_role.setdefault(e["role"], []).append(e)
+    assert len(by_role["action"]) >= 12  # one still per beat in each of three still bars
+    assert len(by_role["burst"]) >= 3 and all(len(e["frames"]) >= 3 for e in by_role["burst"])
+    assert len(by_role["strip"]) % 3 == 0 and all(len(e["frames"]) >= 3 for e in by_role["strip"])
+    assert len(by_role["trophy"]) == 1 and len(by_role["trophy"][0]["frames"]) >= 6
+
+
+def test_entry_dir_points_at_pre_graded_burst_frames(tmp_path, monkeypatch):
+    """An entry with "dir" reads its frames from assets/<dir>/ (champ_bursts.py output), not photos-hd."""
+    from knights_video import photos
+    d = tmp_path / "assets" / "bursts" / "x"
+    d.mkdir(parents=True)
+    for k in range(3):
+        Image.new("RGB", (64, 36), (k * 80, 0, 0)).save(d / f"{k:02d}.jpg")
+    monkeypatch.setattr(photos, "ROOT", tmp_path)
+    entry = {"dir": "bursts/x", "frames": ["00.jpg", "01.jpg", "02.jpg"], "focus": [0.5, 0.5], "role": "burst"}
+    p = tmp_path / "s.json"
+    p.write_text(json.dumps([entry]))
+    assert photos.load_shortlist(str(p)) == [entry]
+    frames = photos.load_frames(entry)
+    assert [f.getpixel((5, 5))[0] // 80 for f in frames] == [0, 1, 2]
+    assert photos.load_photo(entry).size == (64, 36)
+    entry2 = dict(entry, frames=["00.jpg", "09.jpg"])
+    p.write_text(json.dumps([entry2]))
+    with pytest.raises(FileNotFoundError, match="09.jpg"):
+        photos.load_shortlist(str(p))
+
+
+def test_hd_shortlist_uses_the_new_championship_animations():
+    dirs = {e.get("dir") for e in load_shortlist()}
+    assert {"bursts/crash-the-net", "bursts/the-shot", "bursts/cup-roar", "bursts/cup-yell", "bursts/cup-beard", "bursts/cup-overhead"} <= dirs

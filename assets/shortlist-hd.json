@@ -1,0 +1,268 @@
+[
+ {
+  "file": "6E8F18E2-F7C8-4945-9A02-72F433DE27A1.jpg",
+  "focus": [
+   0.55,
+   0.33
+  ],
+  "zoom": 1.0,
+  "role": "action"
+ },
+ {
+  "file": "_EHC6919.jpg",
+  "focus": [
+   0.45,
+   0.45
+  ],
+  "zoom": 1.4,
+  "role": "action"
+ },
+ {
+  "file": "_EHC7063.jpg",
+  "focus": [
+   0.45,
+   0.45
+  ],
+  "zoom": 1.6,
+  "role": "action"
+ },
+ {
+  "file": "_EHC7197.jpg",
+  "focus": [
+   0.4,
+   0.45
+  ],
+  "zoom": 1.6,
+  "role": "action"
+ },
+ {
+  "file": "_EHC7206.jpg",
+  "focus": [
+   0.4,
+   0.45
+  ],
+  "zoom": 1.6,
+  "role": "action"
+ },
+ {
+  "file": "_EHC5498.jpg",
+  "focus": [
+   0.42,
+   0.38
+  ],
+  "zoom": 1.0,
+  "role": "action"
+ },
+ {
+  "file": "_EHC7272.jpg",
+  "focus": [
+   0.45,
+   0.45
+  ],
+  "zoom": 1.6,
+  "role": "action"
+ },
+ {
+  "file": "_EHC6997.jpg",
+  "focus": [
+   0.45,
+   0.45
+  ],
+  "zoom": 1.6,
+  "role": "action"
+ },
+ {
+  "file": "68AAF7B0-199C-46ED-A68D-68B44E5D4CAB.jpg",
+  "focus": [
+   0.42,
+   0.33
+  ],
+  "zoom": 1.0,
+  "role": "action"
+ },
+ {
+  "file": "_EHC7069.jpg",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "zoom": 1.6,
+  "role": "action"
+ },
+ {
+  "file": "32F6457C-ED89-4D57-9880-858B00901D7D.jpg",
+  "focus": [
+   0.38,
+   0.4
+  ],
+  "zoom": 1.0,
+  "role": "action"
+ },
+ {
+  "file": "_EHC7286.jpg",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "zoom": 1.3,
+  "role": "action"
+ },
+ {
+  "dir": "bursts/crash-the-net",
+  "frames": [
+   "00.jpg",
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "zoom": 1.0,
+  "role": "burst"
+ },
+ {
+  "dir": "bursts/the-shot",
+  "frames": [
+   "00.jpg",
+   "01.jpg",
+   "02.jpg",
+   "03.jpg"
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "zoom": 1.0,
+  "role": "burst"
+ },
+ {
+  "dir": "bursts/cup-roar",
+  "frames": [
+   "00.jpg",
+   "01.jpg",
+   "02.jpg",
+   "03.jpg"
+  ],
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "zoom": 1.0,
+  "role": "burst"
+ },
+ {
+  "frames": [
+   "_EHC6908.jpg",
+   "_EHC6909.jpg",
+   "_EHC6910.jpg",
+   "_EHC6911.jpg"
+  ],
+  "focus": [
+   0.45,
+   0.55
+  ],
+  "zoom": 1.5,
+  "role": "strip"
+ },
+ {
+  "frames": [
+   "_EHC6948.jpg",
+   "_EHC6949.jpg",
+   "_EHC6950.jpg",
+   "_EHC6951.jpg",
+   "_EHC6952.jpg",
+   "_EHC6953.jpg"
+  ],
+  "focus": [
+   0.55,
+   0.55
+  ],
+  "zoom": 1.5,
+  "role": "strip"
+ },
+ {
+  "frames": [
+   "_EHC7260.jpg",
+   "_EHC7261.jpg",
+   "_EHC7262.jpg",
+   "_EHC7263.jpg"
+  ],
+  "focus": [
+   0.45,
+   0.55
+  ],
+  "zoom": 1.6,
+  "role": "strip"
+ },
+ {
+  "dir": "bursts/cup-yell",
+  "frames": [
+   "00.jpg",
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg"
+  ],
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "zoom": 1.0,
+  "role": "strip"
+ },
+ {
+  "dir": "bursts/cup-beard",
+  "frames": [
+   "00.jpg",
+   "01.jpg",
+   "02.jpg",
+   "03.jpg"
+  ],
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "zoom": 1.0,
+  "role": "strip"
+ },
+ {
+  "dir": "bursts/cup-overhead",
+  "frames": [
+   "00.jpg",
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg"
+  ],
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "zoom": 1.0,
+  "role": "strip"
+ },
+ {
+  "frames": [
+   "_EHC7310.jpg",
+   "_EHC7312.jpg",
+   "_EHC7313.jpg",
+   "_EHC7314.jpg",
+   "_EHC7315.jpg",
+   "_EHC7316.jpg",
+   "_EHC7317.jpg",
+   "_EHC7318.jpg"
+  ],
+  "focus": [
+   0.55,
+   0.33
+  ],
+  "zoom": 1.0,
+  "role": "trophy"
+ }
+]

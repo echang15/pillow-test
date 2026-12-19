@@ -6,3 +6,5 @@ out/
 __pycache__/
 .pytest_cache/
 .DS_Store
+assets/photos-hd/
+assets/bursts/
